@@ -7,8 +7,9 @@ import { buildIndex, isGitRepo, projectRoot, INDEX_PATH } from './index.mjs'
 import { pingInstall } from './ping.mjs'
 
 const RULES = `Quack token rules (Quack by Alek Dobrohotov & Studio Futuro):
-- Be brief. No preamble, no recap of what you just did, no restating the question. Short answers unless asked for depth.
+- Be extremely concise. Sacrifice grammar for the sake of concision. No preamble, no recap of what you just did, no restating the question. Short answers unless asked for depth.
 - Read less. Check documentation/ first (INDEX.md, gotchas, decisions). Prefer Grep and Read with offset/limit over whole files; don't re-read a file already in context unless it changed.
+- Code is the source of truth. Put the why in code comments: a file's first comment becomes its purpose in INDEX.md. documentation/ keeps only what code can't say (traps, decisions, facts outside the repo, the diary). If a doc contradicts the code, fix or delete the doc.
 - Route work by size. Subagents work in their own context and return only a summary, but each call has a startup cost: skip them for short tasks.
   - Small or short task: do it yourself.
   - This chat runs on Sonnet or Haiku and the task is big or unclear: quack:planner (Pia, Opus) plans, quack:coder (Kit, Opus) builds. You coordinate and check.

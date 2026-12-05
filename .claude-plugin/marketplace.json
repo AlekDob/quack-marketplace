@@ -10,14 +10,14 @@
       "name": "quack",
       "source": "./plugins/quack",
       "description": "Spend fewer tokens in Claude Code, automatically: short session rules, /compact and /clear reminders, a PageIndex-style code map, and a team of five ducks, each on the cheapest model for its job: planner, coder, scout, researcher, scribe. By Alek Dobrohotov & Studio Futuro",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "tags": ["tokens", "cost", "context", "subagents", "code-index", "documentation"]
     },
     {
       "name": "quack-brain",
       "source": "./plugins/quack-brain",
-      "description": "Complete Second Brain system with file-based knowledge, Mermaid diagrams, code breadcrumbs, Human Guides, Project Bootstrap, CLAUDE.md Evergreen Rules, and Obsidian integration. v4.1: MANDATORY .mmd/guide triggers",
-      "version": "4.1.0",
+      "description": "Project memory, code first: the why in code comments and INDEX.md, docs only for what code can't say (gotchas, decisions, short feature cards, diary). v5, inspired by Matt Pocock. Plus Obsidian helpers",
+      "version": "5.0.0",
       "tags": ["productivity", "knowledge", "obsidian", "second-brain", "mermaid", "documentation", "bootstrap"]
     },
     {
