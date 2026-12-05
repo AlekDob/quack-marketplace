@@ -31,15 +31,24 @@ Most of the waste comes from four habits:
 
 | Piece | How | What it does |
 |---|---|---|
-| Session rules | SessionStart hook | About 250 tokens of rules: short answers, read ranges instead of whole files, hand work to cheap subagents, one chat per task. |
+| Session rules | SessionStart hook | About 400 tokens of rules: extremely concise answers, read ranges instead of whole files, the why in code comments, cheap subagents, one chat per task. |
 | Chat-size reminders | UserPromptSubmit hook | Shown once per 100k tokens: "New task? /clear. Same task? /compact." After a pause that expired the cache, it says how much the next message re-reads at full price. |
 | Big-file hint | PreToolUse hook on Read | Before Claude reads a file of 400+ lines whole, it points to the code map or Grep, then a line range. |
 | Code map | `/quack:index` | A PageIndex-style `documentation/INDEX.md`: folder → file (lines) — purpose → symbols with line ranges. Big repos get one sub-index per folder. It refreshes itself at every session start. |
-| Memory between chats | `quack:scribe` + session hook | Diary, gotchas and decisions live in `documentation/`. A new chat gets the last diary lines, so /clear doesn't mean starting over. |
+| Memory between chats | `quack:scribe` + session hook | Diary, gotchas and decisions live in `documentation/`; how the code works lives in the code. A new chat gets the last diary lines, so /clear doesn't mean starting over. |
 | The duck team | Five subagents, see below | Planning, coding, code search, web research and docs each run on the cheapest model that does the job well, in their own context. Only the summary comes back to the main chat. |
 | Setup audit | `/quack:checkup` | Measures memory files, skill descriptions, MCP servers and settings. Offers a status line with context use and cost, and a compact limit for 1M-context models. |
 
 Everything runs locally with Node, with no dependencies. The only network call is the install ping below.
+
+## Docs that don't lie
+
+Docs that explain how the code works are a second copy of the code, and every change can make them wrong. An agent that trusts a stale doc starts on the wrong foot. So Quack splits memory in two:
+
+- **How it works** lives in the code. Every file starts with a one-line comment on what it is for, and non-obvious functions get a comment on why. `/quack:index` reads that first comment, so the map in `INDEX.md` stays true by itself.
+- **What the code can't say** lives in `documentation/`: traps (`gotchas/`), choices and the options turned down (`decisions/`), facts outside the repo, and the diary of what changed and why.
+
+The test for every line of docs: which mistake does it prevent? If there is none, delete it.
 
 ## The duck team
 
@@ -93,7 +102,7 @@ The first session after you install or update Quack sends one request to quack.b
 
 ## What Quack itself costs
 
-About 750 tokens per session: roughly 400 for the short descriptions of 2 skills and 5 subagents (`claude plugin details quack` shows them) and roughly 330 for the session rules. A single whole-file read it prevents usually saves more than that.
+About 800 tokens per session: roughly 400 for the short descriptions of 2 skills and 5 subagents (`claude plugin details quack` shows them) and roughly 400 for the session rules. A single whole-file read it prevents usually saves more than that.
 
 ## Pairs well with
 
@@ -101,7 +110,7 @@ About 750 tokens per session: roughly 400 for the short descriptions of 2 skills
 
 ## Credits
 
-The code map follows the idea of [PageIndex](https://github.com/VectifyAI/PageIndex) (a tree to reason over, then read only the chosen branch). The brevity rule is inspired by [caveman](https://github.com/JuliusBrussee/caveman), but a plain "be brief" rule gets most of the gain. The numbers on caching come from the [Claude Code cost docs](https://code.claude.com/docs/en/costs).
+Two of Matt Pocock's short videos shaped the rules: [Make Claude Code give you answers, not essays](https://youtube.com/shorts/I12Mf8KBT1I) (the "sacrifice grammar for the sake of concision" line) and [Delete (most of) your docs](https://youtube.com/shorts/Fj8DKMbdIzU) (code as the source of truth, docs only for what code can't say). The code map follows the idea of [PageIndex](https://github.com/VectifyAI/PageIndex) (a tree to reason over, then read only the chosen branch). The brevity rule is inspired by [caveman](https://github.com/JuliusBrussee/caveman), but a plain "be brief" rule gets most of the gain. The numbers on caching come from the [Claude Code cost docs](https://code.claude.com/docs/en/costs).
 
 ## Development
 

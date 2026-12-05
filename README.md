@@ -66,7 +66,7 @@ Other examples: Swift/iOS Developer, Python Backend, Vue/Nuxt, Angular, Flutter,
 
 Standalone capabilities you can assign to any agent. A few highlights:
 
-> **Quack Brain** — File-based Second Brain with auto-learn. Your agents remember patterns, bug fixes, and decisions across sessions.
+> **Quack Brain** (v5) — Project memory, code first. How the code works lives in code comments and the INDEX.md map; `documentation/` keeps only what code can't say: traps, decisions, short feature cards and the diary. Inspired by Matt Pocock's [Delete (most of) your docs](https://youtube.com/shorts/Fj8DKMbdIzU).
 
 > **OpenAI Image Gen** — Generate images with GPT Image 1.5 or DALL-E 3. Supports transparent backgrounds, multiple sizes, and batch generation.
 
