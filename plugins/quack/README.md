@@ -31,7 +31,7 @@ Most of the waste comes from four habits:
 
 | Piece | How | What it does |
 |---|---|---|
-| Session rules | SessionStart hook | About 300 tokens of rules: extremely concise answers, read ranges instead of whole files, the why in code comments, cheap subagents, one chat per task. |
+| Session rules | SessionStart hook | About 400 tokens of rules: extremely concise answers, read ranges instead of whole files, the why in code comments, cheap subagents, one chat per task. |
 | Chat-size reminders | UserPromptSubmit hook | Shown once per 100k tokens: "New task? /clear. Same task? /compact." After a pause that expired the cache, it says how much the next message re-reads at full price. |
 | Big-file hint | PreToolUse hook on Read | Before Claude reads a file of 400+ lines whole, it points to the code map or Grep, then a line range. |
 | Code map | `/quack:index` | A PageIndex-style `documentation/INDEX.md`: folder → file (lines) — purpose → symbols with line ranges. Big repos get one sub-index per folder. It refreshes itself at every session start. |
@@ -102,7 +102,7 @@ The first session after you install or update Quack sends one request to quack.b
 
 ## What Quack itself costs
 
-About 750 tokens per session: roughly 400 for the short descriptions of 2 skills and 5 subagents (`claude plugin details quack` shows them) and roughly 330 for the session rules. A single whole-file read it prevents usually saves more than that.
+About 800 tokens per session: roughly 400 for the short descriptions of 2 skills and 5 subagents (`claude plugin details quack` shows them) and roughly 400 for the session rules. A single whole-file read it prevents usually saves more than that.
 
 ## Pairs well with
 
